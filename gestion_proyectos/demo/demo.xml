@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Empresas demo -->
+    <record id="empresa_techsol" model="proyecto.empresa">
+        <field name="name">TechSolutions S.A.</field>
+        <field name="cif">A12345678</field>
+        <field name="contacto">Ana García</field>
+        <field name="telefono">912345678</field>
+        <field name="email">info@techsolutions.com</field>
+    </record>
+    
+    <!-- Proyecto demo -->
+    <record id="proyecto_erp" model="project.project">
+        <field name="name">Desarrollo ERP Personalizado</field>
+        <field name="empresa_id" ref="empresa_techsol"/>
+        <field name="user_id" ref="user_jefe_ejemplo"/>
+    </record>
+    
+    <!-- Tarea demo -->
+    <record id="tarea_analisis" model="project.task">
+        <field name="name">Análisis de Requisitos</field>
+        <field name="project_id" ref="proyecto_erp"/>
+        <field name="user_id" ref="user_analista_ejemplo"/>
+    </record>
+    
+    <!-- Subtarea demo -->
+    <record id="subtarea_diagrama" model="proyecto.subtarea">
+        <field name="name">Crear diagramas de casos de uso</field>
+        <field name="tarea_id" ref="tarea_analisis"/>
+        <field name="analista_id" ref="user_analista_ejemplo"/>
+        <field name="programador_id" ref="user_programador_ejemplo"/>
+        <field name="estado">asignada</field>
+        <field name="prioridad">2</field>
+    </record>
+</odoo>

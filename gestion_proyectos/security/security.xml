@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Grupo para Jefe de Proyectos - HEREDA de Empleado -->
+    <record id="group_jefe_proyectos" model="res.groups">
+        <field name="name">Jefe de Proyectos</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    
+    <!-- Grupo para Analistas - HEREDA de Empleado -->
+    <record id="group_analista" model="res.groups">
+        <field name="name">Analista</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    
+    <!-- Grupo para Programadores - HEREDA de Empleado -->
+    <record id="group_programador" model="res.groups">
+        <field name="name">Programador</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

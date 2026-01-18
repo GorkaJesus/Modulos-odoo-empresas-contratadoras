@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Asignar admin al grupo jefe (IMPORTANTE) -->
+    <record id="group_jefe_proyectos" model="res.groups">
+        <field name="users" eval="[(4, ref('base.user_root'))]"/>
+    </record>
+    
+    <!-- Usuario jefe ejemplo (OPCIONAL) -->
+    <record id="user_jefe_ejemplo" model="res.users">
+        <field name="name">Juan Pérez - Jefe de Proyectos</field>
+        <field name="login">jefe@empresa.com</field>
+        <field name="password">jefe123</field>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('gestion_proyectos.group_jefe_proyectos'),
+            ref('base.group_user')
+        ])]"/>
+    </record>
+    
+    <!-- Usuario analista ejemplo (OPCIONAL) -->
+    <record id="user_analista_ejemplo" model="res.users">
+        <field name="name">María Gómez - Analista</field>
+        <field name="login">analista@empresa.com</field>
+        <field name="password">analista123</field>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('gestion_proyectos.group_analista'),
+            ref('base.group_user')
+        ])]"/>
+    </record>
+    
+    <!-- Usuario programador ejemplo (OPCIONAL) -->
+    <record id="user_programador_ejemplo" model="res.users">
+        <field name="name">Carlos Ruiz - Programador</field>
+        <field name="login">programador@empresa.com</field>
+        <field name="password">programador123</field>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('gestion_proyectos.group_programador'),
+            ref('base.group_user')
+        ])]"/>
+    </record>
+</odoo>

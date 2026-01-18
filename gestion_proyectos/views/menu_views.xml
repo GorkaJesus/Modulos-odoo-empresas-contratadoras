@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú principal -->
+    <menuitem id="menu_gestion_proyectos" name="Gestión de Proyectos" sequence="10"/>
+    
+    <!-- Submenú para empresas -->
+    <menuitem id="menu_empresas" name="Empresas Contratadoras" parent="menu_gestion_proyectos" action="action_empresas" sequence="10"/>
+    
+    <!-- Submenú para proyectos -->
+    <menuitem id="menu_proyectos" name="Proyectos" parent="menu_gestion_proyectos" action="action_proyectos_desde_empresa" sequence="20"/>
+    
+    <!-- Submenú para tareas -->
+    <menuitem id="menu_tareas" name="Tareas" parent="menu_gestion_proyectos" action="action_tareas_gestion" sequence="30"/>
+</odoo>

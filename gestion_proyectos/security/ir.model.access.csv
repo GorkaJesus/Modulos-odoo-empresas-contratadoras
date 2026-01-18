@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_proyecto_empresa_jefe,proyecto.empresa.jefe,model_proyecto_empresa,gestion_proyectos.group_jefe_proyectos,1,1,1,1
+access_proyecto_empresa_analista,proyecto.empresa.analista,model_proyecto_empresa,gestion_proyectos.group_analista,1,0,0,0
+access_proyecto_empresa_programador,proyecto.empresa.programador,model_proyecto_empresa,gestion_proyectos.group_programador,0,0,0,0
+
+access_project_project_jefe,project.project.jefe,model_project_project,gestion_proyectos.group_jefe_proyectos,1,1,1,1
+access_project_project_analista,project.project.analista,model_project_project,gestion_proyectos.group_analista,1,0,0,0
+access_project_project_programador,project.project.programador,model_project_project,gestion_proyectos.group_programador,0,0,0,0
+
+access_project_task_jefe,project.task.jefe,model_project_task,gestion_proyectos.group_jefe_proyectos,1,1,1,1
+access_project_task_analista,project.task.analista,model_project_task,gestion_proyectos.group_analista,1,1,1,1
+access_project_task_programador,project.task.programador,model_project_task,gestion_proyectos.group_programador,1,1,0,0
+
+access_proyecto_subtarea_jefe,proyecto.subtarea.jefe,model_proyecto_subtarea,gestion_proyectos.group_jefe_proyectos,1,1,1,1
+access_proyecto_subtarea_analista,proyecto.subtarea.analista,model_proyecto_subtarea,gestion_proyectos.group_analista,1,1,1,1
+access_proyecto_subtarea_programador,proyecto.subtarea.programador,model_proyecto_subtarea,gestion_proyectos.group_programador,1,1,0,0

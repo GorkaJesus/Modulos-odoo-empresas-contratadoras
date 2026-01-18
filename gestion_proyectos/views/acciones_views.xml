@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción personalizada para proyectos -->
+    <record id="action_proyectos_desde_empresa" model="ir.actions.act_window">
+        <field name="name">Proyectos</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="context">{}</field>  <!-- SIN active_id -->
+        <field name="search_view_id" ref="project.view_project_project_filter"/>
+    </record>
+    
+    <!-- Acción personalizada para tareas -->
+    <record id="action_tareas_gestion" model="ir.actions.act_window">
+        <field name="name">Tareas</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="context">{'search_default_my_tasks': 1}</field>
+    </record>
+</odoo>

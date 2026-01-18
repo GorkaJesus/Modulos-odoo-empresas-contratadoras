@@ -1,0 +1,1 @@
+# File for views module initialization

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción para ver proyectos de la empresa (¡IMPORTANTE! aquí arriba) -->
+    <record id="action_view_proyectos_empresa" model="ir.actions.act_window">
+        <field name="name">Proyectos de la Empresa</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('empresa_id', '=', active_id)]</field>
+    </record>
+    
+    <!-- Vista árbol -->
+    <record id="view_empresa_tree" model="ir.ui.view">
+        <field name="name">proyecto.empresa.tree</field>
+        <field name="model">proyecto.empresa</field>
+        <field name="arch" type="xml">
+            <tree string="Empresas Contratadoras">
+                <field name="name"/>
+                <field name="cif"/>
+                <field name="contacto"/>
+                <field name="telefono"/>
+                <field name="total_proyectos"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vista formulario (MANTENER botón) -->
+    <record id="view_empresa_form" model="ir.ui.view">
+        <field name="name">proyecto.empresa.form</field>
+        <field name="model">proyecto.empresa</field>
+        <field name="arch" type="xml">
+            <form string="Empresa Contratadora">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="action" name="%(action_view_proyectos_empresa)d" 
+                                class="oe_stat_button" icon="fa-folder">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="total_proyectos" widget="statinfo"/>
+                                </span>
+                                <span class="o_stat_text">Proyectos</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Empresa"/>
+                        <h1><field name="name"/></h1>
+                        <h2><field name="cif"/></h2>
+                    </div>
+                    <notebook>
+                        <page string="Información General">
+                            <group>
+                                <group>
+                                    <field name="name" required="1"/>
+                                    <field name="cif"/>
+                                    <field name="contacto"/>
+                                </group>
+                                <group>
+                                    <field name="telefono"/>
+                                    <field name="email"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Proyectos Contratados">
+                            <field name="proyecto_ids">
+                                <tree string="Proyectos">
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="stage_id"/>
+                                    <field name="partner_id" string="Cliente"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Acción principal -->
+    <record id="action_empresas" model="ir.actions.act_window">
+        <field name="name">Empresas Contratadoras</field>
+        <field name="res_model">proyecto.empresa</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

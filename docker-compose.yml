@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:15
+    container_name: gestion_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_USER: odoo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo:16.0
+    container_name: gestion_odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "18069:8069"
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./:/mnt/extra-addons
+    environment:
+      # ¡ESTAS SON LAS VARIABLES CORRECTAS!
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+      DATABASE: postgres
+      ADDONS_PATH: /mnt/extra-addons,/var/lib/odoo/addons/16.0
+      WITHOUT_DEMO: all
+      LOG_LEVEL: debug
+
+volumes:
+  postgres_data:
+  odoo_data:
